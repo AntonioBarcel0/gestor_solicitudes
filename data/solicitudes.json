@@ -1,0 +1,21 @@
+[
+  {
+    "id": "06de5c81-227d-4efc-9926-b117bad222a0",
+    "nombre": "Ana",
+    "email": "ana@example.com",
+    "telefono": "600123123",
+    "nota": "Quiero ayudar en eventos",
+    "estado": "rechazada",
+    "fechaAlta": "2025-10-06T18:05:30.366Z",
+    "fechaCambio": "2025-10-06T18:13:20.011Z"
+  },
+  {
+    "id": "274b09ae-7342-4053-b6fb-f3c92a160014",
+    "nombre": "Pepe",
+    "email": "pepe@example.com",
+    "telefono": "645343533",
+    "nota": "Me interesa realizar una donacion",
+    "estado": "pendiente",
+    "fechaAlta": "2025-10-06T18:17:11.069Z"
+  }
+]

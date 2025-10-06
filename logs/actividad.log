@@ -1,0 +1,6 @@
+[2025-10-06T18:05:30.371Z] ALTA id=06de5c81-227d-4efc-9926-b117bad222a0 nombre="Ana" email="ana@example.com"
+[2025-10-06T18:10:44.966Z] CAMBIO id=06de5c81-227d-4efc-9926-b117bad222a0 estado=aceptada
+[2025-10-06T18:11:51.830Z] CAMBIO id=06de5c81-227d-4efc-9926-b117bad222a0 estado=rechazada
+[2025-10-06T18:12:42.796Z] CAMBIO id=06de5c81-227d-4efc-9926-b117bad222a0 estado=aceptada
+[2025-10-06T18:13:20.019Z] CAMBIO id=06de5c81-227d-4efc-9926-b117bad222a0 estado=rechazada
+[2025-10-06T18:17:11.075Z] ALTA id=274b09ae-7342-4053-b6fb-f3c92a160014 nombre="Pepe" email="pepe@example.com"
