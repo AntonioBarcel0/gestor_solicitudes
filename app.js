@@ -1,7 +1,7 @@
-// app.js
-// Objetivo: gestor de solicitudes de voluntariado por consola.
+
+// GESTOR DE SOLICITUDES.
 // Comandos:
-//   - alta --nombre "Ana" --email "ana@..." --telefono "600..." --nota "opcional"
+//   - alta --nombre "Pepe" --email "pepe@gmail.com" --telefono "6006660001..." --nota "opcional"
 //   - listar [--estado pendiente|aceptada|rechazada]
 //   - aceptar --id <uuid>
 //   - rechazar --id <uuid>
@@ -41,7 +41,7 @@ function escribirBD(lista) {
   try {
     fs.writeFileSync(DB_PATH, JSON.stringify(lista, null, 2), 'utf8');
   } catch (err) {
-    console.error(chalk.red('Error escribiendo la base de datos:'), err.message);
+    console.error(chalk.red('Error escribiendo la base de datos:'), err.message); // 
   }
 }
 
@@ -56,7 +56,7 @@ function logLinea(texto) {
 
 // 7) Operaciones del dominio (CRUD simplificado)
 function crearSolicitud({ nombre, email, telefono, nota }) {
-  const solicitud = {
+  const solicitud = { // UUID
     id: uuidv4(),
     nombre,
     email,
@@ -104,7 +104,7 @@ yargs
     },
     (argv) => {
       const solicitud = crearSolicitud(argv);
-      console.log(chalk.green('Solicitud creada con éxito:'));
+      console.log(chalk.green('Solicitud creada con éxito:')); // CHALK
       console.log(solicitud);
     }
   )
@@ -121,13 +121,13 @@ yargs
     (argv) => {
       const lista = listarSolicitudes(argv.estado);
       if (lista.length === 0) {
-        console.log(chalk.yellow('No hay solicitudes para mostrar.'));
+        console.log(chalk.yellow('No hay solicitudes para mostrar.')); // CHALK
         return;
       }
-      console.log(chalk.cyan(`Mostrando ${lista.length} solicitud(es):`));
+      console.log(chalk.cyan(`Mostrando ${lista.length} solicitud(es):`)); // CHALK 
       for (const s of lista) {
         const color = s.estado === 'pendiente' ? chalk.white : s.estado === 'aceptada' ? chalk.green : chalk.red;
-        console.log(color(`- [${s.estado}] ${s.nombre} <${s.email}> id=${s.id}`));
+        console.log(color(`- [${s.estado}] ${s.nombre} <${s.email}> id=${s.id}`)); 
       }
     }
   )
@@ -138,9 +138,9 @@ yargs
     (argv) => {
       const s = cambiarEstado(argv.id, 'aceptada');
       if (!s) {
-        console.log(chalk.red('No se encontró la solicitud con ese ID.'));
+        console.log(chalk.red('No se encontró la solicitud con ese ID.')); // CHALK
       } else {
-        console.log(chalk.green('Solicitud aceptada:'));
+        console.log(chalk.green('Solicitud aceptada:')); // CHALK
         console.log(s);
       }
     }
@@ -152,9 +152,9 @@ yargs
     (argv) => {
       const s = cambiarEstado(argv.id, 'rechazada');
       if (!s) {
-        console.log(chalk.red('No se encontró la solicitud con ese ID.'));
+        console.log(chalk.red('No se encontró la solicitud con ese ID.')); // CHALK
       } else {
-        console.log(chalk.red('Solicitud rechazada:'));
+        console.log(chalk.red('Solicitud rechazada:')); // CHALK
         console.log(s);
       }
     }
